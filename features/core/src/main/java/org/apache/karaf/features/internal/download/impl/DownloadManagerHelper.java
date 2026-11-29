@@ -74,6 +74,12 @@ public final class DownloadManagerHelper {
         if (strippedUrl.contains("#")) {
             strippedUrl = strippedUrl.substring(0, strippedUrl.indexOf('#'));
         }
+        if (strippedUrl.contains(",mvn:")) {
+            strippedUrl = strippedUrl.substring(0, strippedUrl.indexOf(",mvn:"));
+        }
+        if (strippedUrl.contains(",file:")) {
+            strippedUrl = strippedUrl.substring(0, strippedUrl.indexOf(",file:"));
+        }
         if (strippedUrl.contains(";start-level=")) {
             strippedUrl = strippedUrl.substring(0, strippedUrl.indexOf(";start-level="));
         }
