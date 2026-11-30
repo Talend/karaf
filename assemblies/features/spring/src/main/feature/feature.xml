@@ -29,7 +29,7 @@
     </feature>
 
     <feature name="spring" description="Spring 6.2.x compatibility" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring</feature>
     </feature>
 
     <feature name="spring" description="Spring 7.0.x support" version="${spring70.tesb.version}">
@@ -48,11 +48,11 @@
     </feature>
 
     <feature name="spring-aspects" description="Spring 6.2.x AOP support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-aspects</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-aspects</feature>
      </feature>
 
     <feature name="spring-aspects" description="Spring 7.0.x AOP support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-aspects/${spring70.tesb.version}$Bundle-SymbolicName=spring-aspects&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
@@ -61,11 +61,11 @@
     </feature>
 
     <feature name="spring-instrument" description="Spring 6.2.x Instrument support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-instrument</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-instrument</feature>
     </feature>
 
     <feature name="spring-instrument" description="Spring 7.0.x Instrument support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-instrument/${spring70.tesb.version}$Bundle-SymbolicName=spring-instrument&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
@@ -74,11 +74,11 @@
     </feature>
 
     <feature name="spring-jdbc" description="Spring 6.2.x JDBC support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-jdbc</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-jdbc</feature>
     </feature>
 
     <feature name="spring-jdbc" description="Spring 7.0.x JDBC support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-tx</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-tx</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-jdbc/${spring70.tesb.version}$Bundle-SymbolicName=spring-jdbc&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
@@ -87,11 +87,11 @@
     </feature>
 
     <feature name="spring-jms" description="Spring 6.2.x JMS support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-jms</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-jms</feature>
     </feature>
 
     <feature name="spring-jms" description="Spring 7.0.x JMS support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-tx</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-tx</feature>
         <bundle dependency="true">mvn:io.micrometer/micrometer-commons/${micrometer.tesb.version}</bundle>
         <bundle dependency="true">mvn:io.micrometer/micrometer-observation/${micrometer.tesb.version}</bundle>
         <bundle dependency="true">mvn:jakarta.jms/jakarta.jms-api/3.1.0</bundle>
@@ -103,11 +103,11 @@
     </feature>
 
     <feature name="spring-messaging" description="Spring 6.2.x Messaging support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-messaging</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-messaging</feature>
     </feature>
 
     <feature name="spring-messaging" description="Spring 7.0.x Messaging support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-messaging/${spring70.tesb.version}$Bundle-SymbolicName=spring-messaging&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
@@ -126,11 +126,11 @@
     </feature>
 
     <feature name="spring-orm" description="Spring 6.2.x ORM support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-orm</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-orm</feature>
    </feature>
 
     <feature name="spring-orm" description="Spring 7.0.x ORM support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-jdbc</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-jdbc</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-orm/${spring70.tesb.version}$Bundle-SymbolicName=spring-orm&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
@@ -147,11 +147,11 @@
     </feature>
 
     <feature name="spring-tx" description="Spring 6.2.x Transaction (TX) support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-tx</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-tx</feature>
     </feature>
 
     <feature name="spring-tx" description="Spring 7.0.x Transaction (TX) support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-tx/${spring70.tesb.version}$Bundle-SymbolicName=spring-tx&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
@@ -160,11 +160,11 @@
     </feature>
 
     <feature name="spring-web" description="Spring 6.2.x Web support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-web</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-web</feature>
     </feature>
 
     <feature name="spring-web" description="Spring 7.0.x Web support" version="${spring70.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring</feature>
         <bundle dependency="true">mvn:jakarta.servlet/jakarta.servlet-api/${servlet.spec.tesb.version}</bundle>
         <bundle dependency="true">mvn:org.ops4j.pax.web/pax-web-compatibility-servlet/${pax.web.tesb.version}</bundle>
         <bundle dependency="true">mvn:io.micrometer/micrometer-commons/${micrometer.tesb.version}</bundle>
@@ -178,12 +178,12 @@
     </feature>
 
     <feature name="spring-websocket" description="Spring 6.2.x WebSocket support" version="${spring629.tesb.version}">
-        <feature version="${spring70.tesb.version.range}">spring-websocket</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-websocket</feature>
     </feature>
 
     <feature name="spring-websocket" description="Spring 7.0.x WebSocket support" version="${spring70.tesb.version}">
         <bundle dependency="true">mvn:javax.websocket/javax.websocket-api/1.1</bundle>
-        <feature version="${spring70.tesb.version.range}">spring-web</feature>
+        <feature version="${spring70.feature.tesb.version.range}">spring-web</feature>
         <bundle start-level="30">wrap:mvn:org.springframework/spring-websocket/${spring70.tesb.version}$Bundle-SymbolicName=spring-websocket&amp;Bundle-Version=${spring70.tesb.version}&amp;Export-Package=org.springframework.*;version=${spring629.tesb.version}&amp;Import-Package=${spring70.tesb.import.packages},*;resolution:=optional</bundle>
     </feature>
 
