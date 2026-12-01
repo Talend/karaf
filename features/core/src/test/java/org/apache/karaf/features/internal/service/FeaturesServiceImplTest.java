@@ -59,6 +59,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  * Test cases for {@link org.apache.karaf.features.internal.service.FeaturesServiceImpl}
@@ -160,6 +161,30 @@ public class FeaturesServiceImplTest extends TestBase {
         featureService.addRepository(repoA);
         Feature feature = featureService.getFeature("test", "1.0.0");
         assertEquals("1.0.0", feature.getVersion());
+    }
+
+    /** SUPPORT-13290: version with a leading zero ("1.01.0") must stay as set, and still be seen as installed. */
+    @Test
+    public void testFeatureVersionWithLeadingZero() throws Exception {
+        final FeaturesService featureService = createTestFeatureService();
+        URI repo = URI.create("custom:f10-leading-zero.xml");
+        featureService.addRepository(repo);
+        Feature feature = featureService.getFeature("leadingzero", "1.01.0");
+        assertEquals("1.01.0", feature.getVersion());
+        installFeature(featureService, feature);
+        assertInstalled(featureService, feature);
+        assertEquals(FeatureState.Started, featureService.getState(feature.getId()));
+        assertTrue(featureService.isRequired(feature));
+        featureService.uninstallFeature("leadingzero", "1.01.0");
+        assertNotInstalled(featureService, feature);
+        // removing the repository must not complain about remaining requirements
+        featureService.installFeature("leadingzero", "1.01.0");
+        waitInstalled(featureService, feature);
+        try {
+            featureService.removeRepository(repo);
+        } catch (IllegalStateException e) {
+            fail("removeRepository failed: " + e.getMessage());
+        }
     }
 
     @Test

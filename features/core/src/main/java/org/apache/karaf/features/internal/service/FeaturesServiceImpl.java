@@ -53,6 +53,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.felix.utils.version.VersionCleaner;
+import org.apache.felix.utils.version.VersionTable;
 import org.apache.karaf.features.BundleInfo;
 import org.apache.karaf.features.DeploymentEvent;
 import org.apache.karaf.features.DeploymentListener;
@@ -955,7 +956,9 @@ public class FeaturesServiceImpl implements FeaturesService, Deployer.DeployCall
         }
         String name = feature.substring(0, idx);
         String version = feature.substring(idx + 1);
-        return name + VERSION_SEPARATOR + VersionCleaner.clean(version);
+        // Same canonical form as ResourceUtils.getFeatureId() (OSGi Version.toString()), which is what is
+        // stored in state.installedFeatures: a version like "1.01.0" is stored as "1.1.0".
+        return name + VERSION_SEPARATOR + VersionTable.getVersion(VersionCleaner.clean(version));
     }
 
     /**
